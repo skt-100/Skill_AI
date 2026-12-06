@@ -33,6 +33,8 @@
 /* ---------- 2. Base ---------- */
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* stop phones from resizing text */
+
 body {
   margin: 0;
   background: var(--bg);
@@ -44,6 +46,7 @@ h1 { font-size: 20px; margin: 0; }
 h2 { font-size: 16px; margin: 0 0 10px; }
 
 button, input { font: inherit; color: inherit; }
+button { -webkit-appearance: none; appearance: none; } /* same look in Safari and Chrome */
 button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .muted { color: var(--muted); font-size: 13px; }
@@ -74,8 +77,35 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .sidebar, .content { display: grid; gap: 16px; align-content: start; }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 
+/* Tablet: sidebar goes above the content */
 @media (max-width: 820px) {
   .layout { grid-template-columns: 1fr; padding: 12px; }
+}
+
+/* Phone: tighter spacing, bigger touch targets, no sideways overflow */
+@media (max-width: 560px) {
+  .card { padding: 14px; }
+  .big { font-size: 24px; }
+  .btn, .tab, .task .remove { min-height: 40px; }
+  .task input[type="checkbox"] { width: 22px; height: 22px; }
+  .ring { width: 120px; height: 120px; }
+  .badge { width: 72px; }
+}
+
+/* Large screens: keep the content readable */
+@media (min-width: 1400px) {
+  .layout { max-width: 1280px; }
+}
+
+/* Notched phones (iPhone): keep content away from the edges */
+.topbar, .layout {
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+
+/* Respect users who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
 }
 
 /* ---------- 4. Components ---------- */
