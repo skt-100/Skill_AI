@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Path · Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Skill Path</h1>
+    <span class="muted">Dashboard</span>
+  </header>
+
+  <main class="layout">
+
+    <!-- Left column: profile, stats, skills -->
+    <aside class="sidebar">
+      <section class="card" id="profile"></section>
+
+      <section class="card">
+        <h2>My stats</h2>
+        <div id="stats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Skills</h2>
+        <div id="skills-side"></div>
+      </section>
+    </aside>
+
+    <!-- Main column -->
+    <div class="content">
+
+      <div class="two-col">
+        <section class="card" id="goal"></section>
+        <section class="card" id="tasks"></section>
+      </div>
+
+      <div class="two-col">
+        <section class="card">
+          <div id="progress" class="progress"></div>
+        </section>
+        <section class="card">
+          <h2>Badges</h2>
+          <div id="badges" class="badges"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div id="heatmap-summary" class="heatmap-summary"></div>
+        <div id="heatmap" class="heatmap"></div>
+      </section>
+
+      <section class="card">
+        <h2>Study hours this week</h2>
+        <div id="hours"></div>
+      </section>
+
+      <section class="card">
+        <div class="tabs" id="activity-tabs"></div>
+        <div id="activity"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
